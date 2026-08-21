@@ -1,0 +1,14 @@
+Effective Chebotarev and Covariance-Defect Laws for Two Explicit M23-Covers:
+Paper and Computational Certificates
+Copyright 2026 Reflexivity, Inc.
+
+This product contains original computational proof software and mathematical
+exposition developed by Reflexivity, Inc.
+
+The rational M23-cover analyzed here is due to Xiaoyu Huang, Blake Jackson,
+Kyu-Hwan Lee, Bjorn Poonen, Rachel Pries, and Shaowu Zhang. The independent
+polynomial M23-cover is due to Noam D. Elkies. See the repository README and
+THIRD_PARTY_NOTICES.md for citations and dependency notices.
+
+The names and trademarks of Reflexivity, Inc. and third parties are not
+licensed except as required for reasonable attribution.

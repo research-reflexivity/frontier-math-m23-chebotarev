@@ -1,0 +1,1437 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{microtype}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{aliascnt}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  citecolor=green!35!black,
+  urlcolor=blue!55!black,
+  pdftitle={Effective Chebotarev and Covariance-Defect Laws for Two Explicit M23-Covers},
+  pdfauthor={Fran\c{c}ois Le Lay},
+  pdfsubject={Effective geometric Chebotarev and prime-sum limit laws for explicit Mathieu covers}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newaliascnt{proposition}{theorem}
+\newtheorem{proposition}[proposition]{Proposition}
+\aliascntresetthe{proposition}
+\newaliascnt{lemma}{theorem}
+\newtheorem{lemma}[lemma]{Lemma}
+\aliascntresetthe{lemma}
+\newaliascnt{corollary}{theorem}
+\newtheorem{corollary}[corollary]{Corollary}
+\aliascntresetthe{corollary}
+\theoremstyle{definition}
+\newaliascnt{definition}{theorem}
+\newtheorem{definition}[definition]{Definition}
+\aliascntresetthe{definition}
+\theoremstyle{remark}
+\newaliascnt{remark}{theorem}
+\newtheorem{remark}[remark]{Remark}
+\aliascntresetthe{remark}
+
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Mtw}{M_{23}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nv}{\operatorname{N}}
+\numberwithin{equation}{section}
+
+\title[Chebotarev and covariance-defect laws for $M_{23}$-covers]
+      {Effective Chebotarev and Covariance-Defect Laws
+       for Two Explicit $M_{23}$-Covers}
+
+\author{Fran\c{c}ois Le Lay}
+\address{Applied Science Team, Reflexivity, 589 5th Avenue, Suite 606A,
+New York, NY 10017}
+\email{francois@reflexivity.com}
+\urladdr{https://www.reflexivity.com}
+\thanks{Copyright 2026 Reflexivity, Inc. Licensed under the Creative
+Commons Attribution-NonCommercial-ShareAlike 4.0 International License
+(\url{https://creativecommons.org/licenses/by-nc-sa/4.0/}).}
+\date{Draft of August 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We give explicit geometric Chebotarev estimates and a resulting prime-sum
+limit law for two degree-$23$ covers
+whose geometric monodromy group is the Mathieu group $M_{23}$: the
+three-point cover over $\Q$ constructed by
+Huang--Jackson--Lee--Poonen--Pries--Zhang and a polynomial cover of Elkies
+over a quartic number field.  Let $\chi_{253}$ be the rational irreducible
+character of $M_{23}$ of degree $253$.  At a finite place $v$ where the
+cover has good reduction with unchanged tame inertia, write $q=\Nv v$ and
+let $U_v$ be the complement of the three geometric branch points.  We prove
+\[
+ \left|\sum_{t\in U_v(\F_q)}
+ \chi_{253}(\Frob_t)\right|
+ \le
+ \begin{cases}
+ 98\sqrt q+155,&\text{for the rational cover},\\
+ 42\sqrt q+211,&\text{for the Elkies cover}.
+ \end{cases}
+\]
+The constants come from exact inertia-invariant dimensions and the
+Grothendieck--Ogg--Shafarevich formula.  Applying the same argument to
+$\chi_{253}^2-1$ gives explicit convergence of the second moment, and
+character expansion gives an effective estimate for every union of
+conjugacy classes.  Exact reduction calculations identify all finite places
+where the required good reduction holds.  A reproducible finite-field audit
+through norm $500$ checks the resulting trace bounds after normalization of
+the plane models.  We then apply the class-set estimate to the natural
+augmentation trace $a(g)=\#\operatorname{Fix}(g)-1$.  On the product of the
+uniform local parameter spaces, the centered covariance-defect series
+converges almost surely and in $L^2$, its high-prime tail is asymptotically
+Gaussian, and
+\[
+ \operatorname{skew}(D_Q)
+ \sim \frac{8}{\sqrt3}\sqrt{\frac{\log Q}{Q}}.
+\]
+The coefficient comes from the exact identity
+$\kappa_3(a^2-1)=48$ in $M_{23}$; the corresponding symmetric-group
+coefficient is $31$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $f:Y\to\PP^1_K$ be a finite cover of curves over a number field, and
+suppose that the Galois closure of $f$ has geometric Galois group $G$.
+After reduction at a suitable finite place $v$ of $K$, every
+$k_v$-rational point away from the branch divisor has a Frobenius conjugacy
+class in $G$.  Chebotarev equidistribution for the resulting family says
+that these classes become equidistributed as the size of the residue field
+grows.
+
+The word \emph{family} here refers to the points of the reduced parameter
+curve.  Thus, at one place $v$, we vary
+\[
+                    t\in U_v(k_v),
+\]
+where $U_v$ is the unramified locus of the reduced cover.  We then let
+$q=\#k_v$ grow through residue fields of good reduction.  This is sometimes
+called a \emph{vertical} form of Chebotarev; no assertion about the
+distribution of rational specializations as their height grows is intended.
+
+This paper first makes that vertical statement effective for two explicit
+$M_{23}$-covers, and then uses it to prove a limit theorem for a prime sum
+over the family.  The first cover is the regular cover over $\Q$ recently
+constructed by Huang, Jackson, Lee, Poonen, Pries, and Zhang
+\cite{HuangEtAl}; we abbreviate their names to HJLPPZ.  The second is a
+polynomial cover of Elkies over a quartic coefficient field
+\cite{Elkies}.  Their degree-$23$ source curves and ramification data are
+different.  The estimates therefore test the same finite group in two
+geometrically distinct families.
+
+The function that we average is the rational irreducible character
+$\chi_{253}$ of $M_{23}$ having degree $253$.  It is the character denoted
+by its degree in the \textit{ATLAS} character table.  The choice is useful
+for two reasons.  Its values at the three inertia classes are small, which
+produces modest first-moment constants, while its tensor square gives a
+nontrivial second-moment test.  Nothing in the proof requires a
+probabilistic independence assumption.
+
+Our second observable uses the natural degree-$23$ permutation character.
+Write
+\[
+             a(g)=\#\operatorname{Fix}(g)-1.
+\]
+At each good prime ideal $v$, we choose the parameter residue independently
+and uniformly and form the centered contribution of
+$a(\Frob_v)^2-1$.  The independence in this probability space is exact:
+for every finite set of prime ideals it is the independence supplied by the
+Chinese remainder theorem.  The resulting infinite centered sum is called
+the \emph{covariance defect}; the term refers to the bounded random part
+left after the universal $\frac12\log\log R$ mean is removed from the
+zero-lag covariance sum.
+
+\subsection*{Main results}
+
+The precise good-reduction condition is defined in
+\cref{def:cheb-good}.  At such a place, let
+$\Frob_{v,t}$ denote geometric Frobenius at
+$t\in U_v(k_v)$.  Passing from the whole projective target to $U_v$
+omits the rational branch points and therefore introduces an additive
+branch-point term.  For HJLPPZ we denote its bound by $B_{\mathrm H,v}$.
+The first result is the following.
+
+\begin{theorem}[Explicit first moment]
+\label{thm:first}
+For the HJLPPZ cover,
+\[
+ \left|\sum_{t\in U_v(k_v)}
+          \chi_{253}(\Frob_{v,t})\right|
+ \le 98\sqrt q+B_{\mathrm H,v},
+\]
+where $B_{\mathrm H,v}\le155$.  For the Elkies cover,
+\[
+ \left|\sum_{t\in U_v(k_v)}
+          \chi_{253}(\Frob_{v,t})\right|
+ \le 42\sqrt q+211.
+\]
+If the trace terms at the rational branch points are included, the
+corresponding bounds are $98\sqrt q$ and $42\sqrt q$, respectively.
+\end{theorem}
+
+For HJLPPZ, the branch-point term can be written more precisely as
+\[
+ B_{\mathrm H,v}=
+ \begin{cases}
+ 155,&\text{if both roots of $T^2+23$ lie in $k_v$},\\
+ 133,&\text{otherwise}.
+ \end{cases}
+\]
+The upper bound $155$ is convenient because it is uniform in $v$.
+
+\begin{theorem}[Explicit second moment]
+\label{thm:second}
+At the same places,
+\[
+ \left|\sum_{t\in U_v(k_v)}
+  \bigl(\chi_{253}(\Frob_{v,t})^2-1\bigr)\right|
+ \le
+ \begin{cases}
+ 26356\sqrt q+37652,&\text{HJLPPZ},\\
+ 13094\sqrt q+50914,&\text{Elkies}.
+ \end{cases}
+\]
+Consequently, for each cover,
+\[
+ \frac1{\#U_v(k_v)}
+ \sum_{t\in U_v(k_v)}\chi_{253}(\Frob_{v,t})\longrightarrow0
+\]
+and
+\[
+ \frac1{\#U_v(k_v)}
+ \sum_{t\in U_v(k_v)}\chi_{253}(\Frob_{v,t})^2\longrightarrow1
+\]
+as $q\to\infty$ through places satisfying
+\cref{def:cheb-good}.
+\end{theorem}
+
+The limits $0$ and $1$ are the exact group averages of an irreducible
+nontrivial character and its square.  The error terms are unconditional
+consequences of the Weil bounds for the sheaves attached to the covers.
+
+The class-set form of the same estimate yields the second main theorem.
+Its probability space and its convention at branch fibers are defined in
+\cref{sec:defect}.
+
+\begin{theorem}[Covariance-defect law]
+\label{thm:defect-intro}
+For each of the HJLPPZ and Elkies covers, the centered covariance-defect
+series converges almost surely and in $L^2$.  If $D_Q$ denotes its tail over
+prime ideals of norm greater than $Q$ and
+$V_Q=\operatorname{Var}(D_Q)$, then
+\[
+ V_Q\sim\frac{3}{4Q\log Q},
+ \qquad
+ \frac{D_Q}{\sqrt{V_Q}}\xrightarrow{\ d\ }N(0,1),
+\]
+and
+\[
+ \operatorname{skew}(D_Q)
+ \sim\frac8{\sqrt3}\sqrt{\frac{\log Q}{Q}}.
+\]
+The complete defect has a convergent characteristic-function prime product.
+Its law may depend on the cover, but the displayed high-prime constants
+depend only on the natural permutation action of $M_{23}$.
+\end{theorem}
+
+\begin{corollary}[Extension fields]
+\label{cor:extensions}
+The inequalities in \cref{thm:first,thm:second} remain valid over
+$k_{v,m}=\F_{q^m}$ after replacing $\sqrt q$ by $q^{m/2}$ and evaluating
+the branch-point term at the branch points rational over $k_{v,m}$.
+\end{corollary}
+
+\begin{proof}
+Apply the same sheaves and trace formula to the $m$th power of Frobenius.
+Each weight-$1$ eigenvalue then has absolute value $q^{m/2}$.
+\end{proof}
+
+We also determine where the hypotheses hold.  The HJLPPZ cover is
+Chebotarev-good away from $2,3,23$.  For the Elkies coefficient field
+\[
+ K_{\mathrm E}=\Q[g]/(g^4+g^3+9g^2-10g+8),
+\]
+it is Chebotarev-good away from the prime ideals over $2,3,23$ and the
+single ideal
+\[
+                  (5,g^2+2g+4).
+\]
+The excluded places are not merely left unresolved: exact local
+calculations show that they fail the condition in
+\cref{def:cheb-good}.  We state the classification in
+\cref{thm:places}.
+
+\subsection*{Method and scope}
+
+The proof has three layers.  First, a representation of the finite group
+defines an $\ell$-adic sheaf on the unramified locus of the cover.
+Second, the tame Grothendieck--Ogg--Shafarevich formula computes the
+dimension of its first cohomology from the inertia invariants.  Third,
+Deligne's Riemann hypothesis over finite fields bounds the Frobenius trace on
+that cohomology.  For $\chi_{253}$ the required arithmetic reduces to three
+short character averages.
+
+The equations and geometric monodromy of the covers are due to
+\cite{HuangEtAl,Elkies}.  The cohomological ingredients are standard.  The
+new content here is their explicit combination: the two sets of constants,
+the class-by-class effective form, the complete finite-place
+classification needed to apply it, and the normalization-aware audit of
+the two equations.
+
+The probability law in \cref{thm:defect-intro} is a family law on a product
+of local parameter spaces.  It does not assert linear disjointness of number
+fields obtained by specialization or independence of Frobenius values for
+one fixed rational specialization.  Its characteristic-function product is
+probabilistic, not an additional Artin or Hasse--Weil $L$-function.  We make
+no statement about zeros of the Riemann zeta function or convergence to
+Gaussian multiplicative chaos.
+
+\section{The covers and their reductions}
+
+\subsection{Frobenius in a family}
+
+Let $k=\F_q$ be a finite field, let
+$U\subset\PP^1_k$ be a nonempty open subscheme, and let
+\[
+                         X\longrightarrow U
+\]
+be a geometrically connected finite \'{e}tale Galois cover with group $G$.
+For $t\in U(k)$, choose a geometric point of $X$ above $t$.  Geometric
+Frobenius acts on that fiber by an element of $G$.  A different choice of
+geometric point conjugates the element, so the resulting conjugacy class
+\[
+                         \Frob_t\subset G
+\]
+is well defined.  This is the Frobenius class used throughout the paper.
+Arithmetic Frobenius is its inverse.  Since the characters used below are
+real-valued, either convention gives the same trace.
+
+At a geometric branch point $x$, the inertia group $I_x$ is the subgroup
+of the geometric Galois group detected by a punctured strict henselian
+neighborhood of $x$.  When the cover is tame at $x$, the group $I_x$ is
+cyclic.  Choosing a compatible generator gives a conjugacy class in $G$,
+called the \emph{branch-cycle class}.  We use only the order of $I_x$ and
+the resulting dimensions of invariant subspaces; no choice of generator
+affects those dimensions.
+
+\begin{definition}[Chebotarev-good place]
+\label{def:cheb-good}
+Let $f:Y\to\PP^1_K$ be one of the covers considered below, and let $v$ be a
+finite place of $K$.  We call $v$ \emph{Chebotarev-good} if, after a finite
+unramified extension of $K_v$,
+\begin{enumerate}[label=(\roman*)]
+  \item the three geometric branch points extend to disjoint sections of
+        the smooth model of the target;
+  \item the normalization in the Galois closure extends to a tame cover of
+        smooth curves whose special fiber is geometrically connected; and
+  \item the special geometric Galois group is $M_{23}$ and the three
+        inertia conjugacy classes agree with those in characteristic zero.
+\end{enumerate}
+\end{definition}
+
+The adjective is specific to this paper.  It packages exactly the
+hypotheses needed to transport the characteristic-zero monodromy
+representation to the special fiber.  A place described as
+\emph{bad for this condition} below means that it fails this definition.
+It does not mean that the cover fails to acquire a stable model after every
+ramified extension.
+
+\subsection{The HJLPPZ cover}
+
+The HJLPPZ cover is a degree-$23$ cover
+\[
+                     f_{\mathrm H}:Y_{\mathrm H}\to\PP^1_{\Q}
+\]
+whose Galois closure is a regular $M_{23}$-cover
+\cite{HuangEtAl}.  Its three branch points are
+\[
+             T=0,\qquad T=\sqrt{-23},\qquad T=-\sqrt{-23},
+\]
+and their branch-cycle classes are
+\[
+                         (2A,23A,23B).
+\]
+The source curve has genus $4$.  An exact degree-$(23,8)$ equation is
+distributed with \cite{HuangEtAl}.  We use its integral clearing
+\[
+                  \Phi(T,V)=(T^2+23)^4F(V,T)\in\Z[T,V].
+\]
+The branch divisor in the affine target is $T(T^2+23)$, with
+discriminant $-2^2 23^3$.
+
+\subsection{The Elkies cover}
+
+Let
+\[
+ K_{\mathrm E}=\Q[g]/(g^4+g^3+9g^2-10g+8).
+\]
+Elkies gives a degree-$23$ polynomial map
+\[
+                   f_{\mathrm E}:\PP^1_{K_{\mathrm E}}
+                   \longrightarrow\PP^1_{K_{\mathrm E}}
+\]
+with geometric monodromy $M_{23}$ \cite{Elkies}.  In the normalization used
+by the certificates, the map is $B(x)=P(x)/\tau$ and
+\[
+ P=P_2^2P_3P_4^4,\qquad P-\tau=P_7P_8^2.
+\]
+The subscripts are the degrees of the displayed factors.  Thus the branch
+values are $0,1,\infty$, with branch-cycle classes
+\[
+                         (4A,2A,23A/B).
+\]
+The notation $23A/B$ means that either of the two order-$23$ classes may
+occur; the character $\chi_{253}$ has the same value on both.  The source
+curve is $\PP^1$.
+
+\subsection{The exact finite-place classification}
+
+We use one local construction in the proof.  If $L$ is a complete
+discretely valued field and $T$ is a coordinate on the target, the
+\emph{Gauss valuation} on $L(T)$ is
+\[
+ v\!\left(\sum_i a_iT^i\right)=\min_i v(a_i)
+\]
+on polynomials, extended to rational functions by subtraction.  Its residue
+field is $k(T)$.  Extending this valuation to the source function field is
+equivalent to looking at the generic point of the special source.  Thus
+several coprime factors over $k(T)$ give several points of the normalized
+special source above the generic point of the special target.
+
+\begin{theorem}[Places of preserved reduction]
+\label{thm:places}
+The Chebotarev-good places are exactly as follows.
+\begin{enumerate}[label=(\alph*)]
+  \item For $f_{\mathrm H}$, every rational prime except
+        $2,3,23$ is Chebotarev-good.
+  \item For $f_{\mathrm E}$, every finite place of $K_{\mathrm E}$ is
+        Chebotarev-good except the three places above $2$, the three places
+        above $3$, the unique place above $23$, and
+        \[
+                         \mathfrak p_-=(5,g^2+2g+4).
+        \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We separate the structural argument from the finite calculations.  Since
+\[
+ |\Mtw|=2^7\cdot3^2\cdot5\cdot7\cdot11\cdot23,
+\]
+the prime-to-$|M_{23}|$ good-reduction theorem for three-point covers
+\cite[Theorem~1.2]{WewersGoodReduction} applies away from the primes above
+$2,3,5,7,11,23$.  For HJLPPZ the branch divisor remains reduced away
+from $2$ and $23$; for Elkies the marked branch values are already
+$0,1,\infty$.  Thus only places over the six displayed rational primes
+require additional work.
+
+At the places over $7$ and $11$, exact reductions retain the three tame
+inertia contributions.  For HJLPPZ, simultaneous normalization of the
+plane model has $84$ ordinary nodes and two singularities with primitive
+Newton pair $(23,4)$, meaning that their local leading form has coprime
+exponents $23$ and $4$.  Their total delta invariant is
+\[
+             84+2\frac{(23-1)(4-1)}2=150,
+\]
+so the normalized special source has genus $154-150=4$, the generic genus.
+For Elkies, the identity
+\[
+                P'(x)=uP_2(x)P_4(x)^3P_8(x),
+                \qquad u\ne0,
+\]
+survives at every place over $7$ and $11$, proving that there are no
+additional branch values.  The retained inertia includes an element of
+order $23$ and an element of even order.  The only proper maximal subgroup
+of $M_{23}$ whose order is divisible by $23$ is the odd-order group
+$23{:}11$ \cite{Atlas}.  Hence the special geometric group is $M_{23}$.
+
+At $5$, the same normalization calculation proves that HJLPPZ is good.
+Of the two Elkies places, the derivative identity proves good reduction at
+\[
+                         (5,g^2+4g+2).
+\]
+In both good reductions, the retained order-$23$ and even-order inertia
+again force special geometric monodromy $M_{23}$.
+At $\mathfrak p_-$ one has
+\[
+ v_{\mathfrak p_-}(\tau)=5,\qquad
+ v_{\mathfrak p_-}(\operatorname{lead}P)=0.
+\]
+After the uniquely ramified point of order $23$ is placed at infinity, a
+source coordinate has the form $x=ay+b$.  The leading coefficient of
+$P/\tau$ then has valuation $-5+23v(a)$, which cannot be zero in the
+unramified value group.  This excludes good reduction in the sense of
+\cref{def:cheb-good}.
+
+The remaining failures are certified by intrinsic Gauss-valuation
+obstructions.  The relevant exact data are summarized in
+\cref{tab:bad}.  At $2$ and $3$, more than one coprime residual block means
+that the Gauss valuation has more than one extension to the degree-$23$
+source field.  A smooth connected special source would have one generic
+point above the generic point of the special target, hence one such
+extension.  At $23$, after separating the branch points on the stable
+target, the residual extension is purely inseparable of degree $23$, which
+is incompatible with the tame smooth reduction required in
+\cref{def:cheb-good}.  The Elkies leading valuations at $2$ and $3$ are
+nonzero modulo $23$, so the same affine-coordinate argument used at
+$\mathfrak p_-$ applies.  These calculations exhaust the prime ideals over
+the six rational primes.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact obstructions at the excluded places.  A residual-block list
+records degrees of pairwise coprime factors over the residue function
+field.}
+\label{tab:bad}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+cover and place & exact local datum & obstruction\\
+\midrule
+HJLPPZ, $2$ & blocks $3+4+16$ on stable target & disconnected Gauss algebra\\
+HJLPPZ, $3$ & blocks $9+2+12$ & disconnected Gauss algebra\\
+HJLPPZ, $23$ & purely inseparable residue degree $23$ & nonseparable special map\\
+Elkies, $v\mid2$ & leading values $-12,-15,-22$ & nonzero modulo $23$\\
+Elkies, $v\mid3$ & leading values $-16,-32,-35$ & nonzero modulo $23$\\
+Elkies, $\mathfrak p_-$ & leading value $-5$ & nonzero modulo $23$\\
+Elkies, $v\mid23$ & residual equation $18y^{23}=t$ & purely inseparable\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}
+The local calculation at $23$ is developed further in
+\cite{LeLayRamification}, where the associated decomposition groups and
+refined Swan conductors are computed.  Those finer wild invariants are not
+needed for the Chebotarev estimates here; only failure of tame good
+reduction is used.
+\end{remark}
+
+\section{A cohomological Chebotarev estimate}
+
+We now prove the general estimate used for both covers.  Let
+$j:U\hookrightarrow\PP^1_k$ be the inclusion of the complement of a
+geometric branch set $S$, and let
+$X\to U$ be a geometrically connected $G$-torsor.
+
+Choose a prime $\ell$ not dividing $q|G|$, and let
+$\rho:G\to\operatorname{GL}(V)$ be a representation over
+$\overline{\Q}_\ell$, with character $\chi_\rho$.  The torsor and $\rho$
+define a lisse sheaf $\cL_\rho$ on $U$; the word \emph{lisse} means locally
+constant for the \'{e}tale topology.  Because the monodromy is finite, every
+Frobenius eigenvalue on a stalk is a root of unity.  In the language of
+weights, $\cL_\rho$ is pointwise pure of weight $0$.
+
+The direct image $j_*\cL_\rho$ extends the sheaf across a branch point.
+In this tame situation its geometric stalk has the concrete description
+\begin{equation}
+\label{eq:stalk}
+                  (j_*\cL_\rho)_{\bar x}=V^{I_x},
+                  \qquad x\in S.
+\end{equation}
+\par\vspace{8pt}\noindent
+We call
+\begin{equation}
+\label{eq:completed}
+ \Theta_{\rho,k}
+  =\sum_{x\in\PP^1(k)}
+       \Tr\!\left(\Frob_x\mid(j_*\cL_\rho)_{\bar x}\right)
+\end{equation}
+the \emph{completed trace sum}.  It differs from the sum on $U(k)$ only
+by the stalks at rational branch points.
+
+\par\medskip
+
+\begin{proposition}[Effective trace estimate]
+\label{prop:general-trace}
+Assume $V^G=0$.  Put
+\begin{equation}
+\label{eq:d}
+ d(\rho)=
+ \sum_{x\in S(\bar k)}
+       \bigl(\dim V-\dim V^{I_x}\bigr)-2\dim V.
+\end{equation}
+Then $d(\rho)$ is the dimension of
+$H^1(\PP^1_{\bar k},j_*\cL_\rho)$, and
+\begin{equation}
+\label{eq:completed-bound}
+                         |\Theta_{\rho,k}|
+                         \le d(\rho)\sqrt q.
+\end{equation}
+\par\vspace{8pt}\noindent
+Moreover,
+\begin{equation}
+\label{eq:open-bound}
+ \left|\sum_{t\in U(k)}\chi_\rho(\Frob_t)\right|
+ \le d(\rho)\sqrt q+
+     \sum_{x\in S(k)}\dim V^{I_x}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Geometric connectedness identifies
+\[
+ H^0(\PP^1_{\bar k},j_*\cL_\rho)=V^G,
+\]
+which is zero by hypothesis.  The same holds for the dual representation,
+so Poincar\'e duality gives $H^2=0$.  The tame
+Grothendieck--Ogg--Shafarevich formula \cite{GOS} now gives
+\[
+ -\dim H^1
+ =2\dim V-\sum_{x\in S(\bar k)}
+                 (\dim V-\dim V^{I_x}),
+\]
+which is \eqref{eq:d}.
+
+The Grothendieck trace formula identifies the completed sum
+\eqref{eq:completed} with minus the Frobenius trace on this $H^1$.  Deligne's
+Riemann hypothesis over finite fields bounds the complex absolute value of
+each eigenvalue by $\sqrt q$ \cite{Deligne}.  This proves
+\eqref{eq:completed-bound}.  Finally, \eqref{eq:stalk} shows that deleting a rational branch stalk changes the
+sum by at most $\dim V^{I_x}$.  The triangle inequality gives
+\eqref{eq:open-bound}.
+\end{proof}
+
+\begin{remark}
+The number $d(\rho)$ is not an unspecified implied constant.  It is
+computed from the ordinary character table and the three cyclic inertia
+groups.  If $g$ generates an inertia group of order $m$, then
+\begin{equation}
+\label{eq:inertia-average}
+           \dim V^{\langle g\rangle}
+           =\frac1m\sum_{i=0}^{m-1}\chi_\rho(g^i).
+\end{equation}
+\end{remark}
+
+\section{The 253-dimensional character}
+
+Let $V$ afford the rational irreducible character $\chi_{253}$ of
+$M_{23}$.  We first compute every local term in
+\cref{prop:general-trace}.  The character values on powers of the relevant
+inertia generators are
+\begin{equation}
+\begin{array}{c|c}
+\text{class of a generator} &
+(\chi_{253}(1),\chi_{253}(g),\ldots,\chi_{253}(g^{m-1}))\\
+\hline
+2A &(253,13)\\
+4A &(253,1,13,1)\\
+23A\text{ or }23B &(253,0,\ldots,0).
+\end{array}
+\end{equation}
+These are exact entries of the ordinary character table
+\cite{Atlas}.  Averaging as in \eqref{eq:inertia-average} gives the first column of
+\cref{tab:invariants}.
+
+For the second moment, use the tensor square $V\otimes V$.  Since $V$ is
+self-dual and irreducible, its invariant subspace is one-dimensional.
+Choose a $G$-stable complement to that trivial summand and call it $W$.
+Thus
+\[
+ \dim W=253^2-1=64008,\qquad
+ \chi_W=\chi_{253}^2-1,\qquad W^G=0.
+\]
+Applying \eqref{eq:inertia-average} to $\chi_W$ gives the second column.
+
+\begin{table}[t]
+\centering
+\caption{Inertia-invariant dimensions for the two representations.}
+\label{tab:invariants}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+inertia class & $\dim V^I$ & $\dim W^I$\\
+\midrule
+$2A$ & 133 & 32088\\
+$4A$ & 67 & 16044\\
+$23A$ or $23B$ & 11 & 2782\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Cohomological dimensions]
+\label{prop:dimensions}
+For $V$ and $W$, the dimensions in \eqref{eq:d} are
+\[
+\begin{array}{c|rr}
+ &d(V)&d(W)\\
+\hline
+\text{HJLPPZ }(2A,23A,23B)&98&26356\\
+\text{Elkies }(4A,2A,23A/B)&42&13094.
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+For HJLPPZ, \eqref{eq:d} and \cref{tab:invariants} give
+\[
+\begin{aligned}
+d(V)&=(253-133)+2(253-11)-2\cdot253=98,\\
+d(W)&=(64008-32088)+2(64008-2782)-2\cdot64008\\
+    &=26356.
+\end{aligned}
+\]
+For Elkies, the same calculation gives
+\[
+\begin{aligned}
+d(V)&=(253-67)+(253-133)+(253-11)-2\cdot253=42,\\
+d(W)&=(64008-16044)+(64008-32088)+(64008-2782)\\
+    &\hspace{4cm}-2\cdot64008=13094.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:first}]
+Apply \cref{prop:general-trace} to $V$.  The completed constants are those
+in \cref{prop:dimensions}.  For Elkies all three branch points are rational,
+so the branch-point contribution is
+\[
+                        67+133+11=211.
+\]
+For HJLPPZ, the point $T=0$ contributes $133$.  The two order-$23$ points
+contribute $11+11$ when they are rational and nothing otherwise.  This
+gives the asserted $B_{\mathrm H,v}$ and its uniform upper bound $155$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:second}]
+Apply the same proposition to $W$.  The largest HJLPPZ branch-point
+contribution is
+\[
+                     32088+2\cdot2782=37652,
+\]
+while the Elkies contribution is
+\[
+                     16044+32088+2782=50914.
+\]
+This proves the inequalities.  Finally,
+$\#U_v(k_v)\ge q-2$ because at most three points are removed from
+$\PP^1(k_v)$, so division by $\#U_v(k_v)$ proves both limits.
+\end{proof}
+
+\begin{remark}[Affine HJLPPZ scans]
+\label{rem:affine}
+The point at infinity is unramified for the HJLPPZ target, hence belongs to
+$U_v$.  A computation ranging only over affine $T$ omits its rank-$253$
+stalk.  The corresponding affine first-moment bound is therefore
+\[
+                         98\sqrt q+408,
+\]
+and the affine second-moment bound is
+\[
+                         26356\sqrt q+101660.
+\]
+After the trace at infinity is restored, the sharper constants in
+\cref{thm:first,thm:second} apply.
+\end{remark}
+
+\section{Every union of conjugacy classes}
+
+The same cohomological argument counts any prescribed set of Frobenius
+classes.  We state the result explicitly to clarify what \emph{effective
+Chebotarev} means here.
+
+Let $A\subseteq G=M_{23}$ be stable under conjugation and put
+\[
+                         \mu_A=\frac{|A|}{|G|}.
+\]
+For each irreducible complex character $\chi_\sigma$ of $G$, define
+\begin{equation}
+\label{eq:fourier}
+ a_\sigma=\frac1{|G|}\sum_{g\in A}
+                      \overline{\chi_\sigma(g)}.
+\end{equation}
+Character orthogonality gives
+\begin{equation}
+\label{eq:character-expansion}
+             \mathbf1_A-\mu_A
+             =\sum_{\sigma\ne\mathbf1}a_\sigma\chi_\sigma.
+\end{equation}
+\par\vspace{8pt}\noindent
+For either inertia triple $C$, set
+\[
+ d_C(\sigma)=
+ \sum_{x\in S(\bar k)}
+  \bigl(\dim\sigma-\dim\sigma^{I_x}\bigr)-2\dim\sigma
+\]
+and
+\[
+ B_{C,v}(\sigma)=
+ \sum_{x\in S(k_v)}\dim\sigma^{I_x}.
+\]
+
+\begin{theorem}[Class-set estimate]
+\label{thm:class-set}
+At every Chebotarev-good place $v$,
+\begin{equation}
+\begin{split}
+\left|\#\{t\in U_v(k_v):\Frob_{v,t}\subseteq A\}
+ -\mu_A\#U_v(k_v)\right|
+\le
+\sum_{\sigma\ne\mathbf1}|a_\sigma|
+\bigl(d_C(\sigma)\sqrt q+B_{C,v}(\sigma)\bigr).
+\end{split}
+\end{equation}
+\par\vspace{8pt}\noindent
+Every term on the right is computable from the ordinary character table
+and the three inertia classes.
+\end{theorem}
+
+\begin{proof}
+Insert \eqref{eq:character-expansion} into the left-hand side, apply
+\cref{prop:general-trace} to each nontrivial irreducible representation,
+and use the triangle inequality.
+\end{proof}
+
+\begin{remark}
+The estimate does not require the Frobenius classes attached to different
+parameters to be independent random variables.  It is a deterministic
+point-counting identity followed by a cohomological eigenvalue bound.
+\end{remark}
+
+\section{The covariance-defect law}
+\label{sec:defect}
+
+We now pass from the vertical estimate at one place to a probability law
+over all good places.  The probability space is part of the statement; it
+does not arise by declaring the Frobenius values of one fixed
+specialization to be independent.
+
+\subsection{The local product ensemble}
+
+Fix one of the two covers and let \(K\) be its coefficient field.  Thus
+\(K=\Q\) for HJLPPZ and \(K=K_{\mathrm E}\) for Elkies.  Let
+\(\mathcal P_f\) be its set of Chebotarev-good finite places.  This is a
+cofinite set by \cref{thm:places}.  For \(v\in\mathcal P_f\), put
+\[
+                         q_v=\Nv v=\#k_v.
+\]
+Choose \(T_v\in k_v\) uniformly, with the choices independent as \(v\)
+varies.  In other words, we use the product of the uniform probability
+measures on the finite sets \(k_v\).  These are also the residue
+coordinates of additive Haar probability measure on the profinite
+completion \(\widehat{\mathcal O}_K\).
+
+This ensemble has an exact arithmetic interpretation at every finite
+level.  If \(E\subset\mathcal P_f\) is finite, the Chinese remainder theorem
+gives
+\[
+ \mathcal O_K\Big/\prod_{v\in E}v
+                 \ \simeq\ \prod_{v\in E} k_v.
+\]
+Thus a uniform parameter modulo the product ideal has exactly the product
+of the local uniform laws.  No limiting independence assertion is needed
+for a finite Euler sum.
+
+For an unramified fiber at \(T_v\), define its natural augmentation trace by
+\[
+ a_v=\#\operatorname{Fix}(\Frob_{v,T_v})-1
+\]
+and put \(Z_v=a_v^2-1\).  At a branch residue put \(Z_v=0\).
+This last assignment is a \emph{completion convention}: it defines a
+bounded value where unramified Frobenius itself is not defined.  There are
+only \(O(1)\) such residues at each place.  Consequently another uniformly
+bounded convention would change each local moment by \(O(q_v^{-1})\) and
+would not change any high-prime asymptotic below.
+
+Write
+\[
+              e_v=\mathbf E(Z_v),\qquad
+              X_v=\frac{Z_v-e_v}{2q_v}.
+\]
+For a real random variable \(Y\) with a third moment, we use
+\[
+ \kappa_3(Y)=\mathbf E\bigl((Y-\mathbf EY)^3\bigr),
+ \qquad
+ \operatorname{skew}(Y)
+ =\frac{\kappa_3(Y)}{\operatorname{Var}(Y)^{3/2}}.
+\]
+
+\subsection{Exact moments in the natural Mathieu action}
+
+The local constants are determined by the ordinary class table.
+
+\begin{proposition}[Natural-trace moments]
+\label{prop:natural-moments}
+For a uniformly random element \(g\in M_{23}\), let
+\(a(g)=\#\operatorname{Fix}(g)-1\) in the natural degree-\(23\) action.
+Then
+\[
+ \mathbf E_G(a^2)=1,\qquad
+ \mathbf E_G(a^4)=4,\qquad
+ \mathbf E_G(a^6)=58.
+\]
+Consequently, for \(Z=a^2-1\),
+\[
+             \mathbf E_G(Z)=0,\qquad
+             \operatorname{Var}_G(Z)=3,\qquad
+             \kappa_{3,G}(Z)=48.
+\]
+\end{proposition}
+
+\begin{proof}
+Aggregating the conjugacy classes by the value of \(a\) gives the exact
+table
+\[
+\begin{array}{c|rrrrrrr}
+a&-1&0&1&2&4&6&22\\
+\hline
+\#\{g:a(g)=a\}&
+3704448&3979920&1457280&998844&56672&3795&1.
+\end{array}
+\]
+The masses sum to
+\[
+ |M_{23}|=10200960.
+\]
+Direct summation gives the three displayed even moments.  The remaining
+identities follow from
+\[
+\begin{aligned}
+ \operatorname{Var}(a^2-1)
+   &=\mathbf E(a^4)-\mathbf E(a^2)^2,\\
+ \kappa_3(a^2-1)
+   &=\mathbf E(a^6)-3\mathbf E(a^2)\mathbf E(a^4)
+       +2\mathbf E(a^2)^3.
+\end{aligned}
+\]
+\end{proof}
+
+\begin{lemma}[Local cumulants]
+\label{lem:local-cumulants}
+For either explicit cover, as \(q_v\to\infty\) through
+\(v\in\mathcal P_f\),
+\[
+\begin{aligned}
+ e_v&=O(q_v^{-1/2}),\\
+ \operatorname{Var}(Z_v)&=3+O(q_v^{-1/2}),\\
+ \kappa_3(Z_v)&=48+O(q_v^{-1/2}).
+\end{aligned}
+\]
+The implied constants may depend on the cover but not on \(v\).
+\end{lemma}
+
+\begin{proof}
+For any fixed class function \(h\) on \(M_{23}\),
+\cref{thm:class-set} and linearity give
+\[
+ \frac1{q_v}\sum_{t\in U_v(k_v)}h(\Frob_{v,t})
+ =\frac1{|M_{23}|}\sum_{g\in M_{23}}h(g)+O_h(q_v^{-1/2}).
+\]
+Passing from the projective unramified locus to affine parameter residues
+adds or removes \(O(1)\) terms, and assigning \(Z_v=0\) at the branch
+residues has the same \(O(q_v^{-1})\) effect after normalization.
+Apply the estimate to the powers of
+\((\#\operatorname{Fix}(g)-1)^2-1\) through degree three and use
+\cref{prop:natural-moments}.
+\end{proof}
+
+\subsection{Convergence and the high-prime tail}
+
+Define the centered defect and its tail by
+\[
+ D=\sum_{v\in\mathcal P_f}X_v,\qquad
+ D_Q=\sum_{\substack{v\in\mathcal P_f\\q_v>Q}}X_v,
+ \qquad
+ V_Q=\operatorname{Var}(D_Q).
+\]
+The next theorem is the detailed form of
+\cref{thm:defect-intro}.
+
+\begin{theorem}[Covariance defect and tail law]
+\label{thm:defect}
+For each of the two covers:
+\begin{enumerate}[label=(\roman*)]
+  \item The series \(D\) converges almost surely and in \(L^2\).
+        Its characteristic function is the locally uniformly convergent
+        prime product
+        \[
+        \mathbf E(e^{iuD})
+        =\prod_{v\in\mathcal P_f}
+          \mathbf E\!\left[
+          \exp\!\left(\frac{iu(Z_v-e_v)}{2q_v}\right)\right].
+        \]
+  \item There is a cover-dependent constant \(B_f\) such that
+        \[
+        \frac12
+        \sum_{\substack{v\in\mathcal P_f\\q_v\le R}}
+             \frac{1+Z_v}{q_v}
+        -\frac12\log\log R
+        \longrightarrow B_f+D
+        \]
+        almost surely and in \(L^2\).
+  \item The high-prime tail satisfies
+        \[
+        V_Q\sim\frac{3}{4Q\log Q},
+        \qquad
+        \frac{D_Q}{\sqrt{V_Q}}\xrightarrow{\ d\ }N(0,1).
+        \]
+  \item Its third cumulant and standardized skew satisfy
+        \[
+        \kappa_3(D_Q)\sim\frac{3}{Q^2\log Q},
+        \qquad
+        \operatorname{skew}(D_Q)
+        \sim\frac8{\sqrt3}\sqrt{\frac{\log Q}{Q}}.
+        \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:local-cumulants},
+\begin{equation}
+\begin{aligned}
+ \operatorname{Var}(X_v)
+   &=\frac{3+O(q_v^{-1/2})}{4q_v^2},\\
+ \kappa_3(X_v)
+   &=\frac{48+O(q_v^{-1/2})}{8q_v^3}.
+\end{aligned}
+\label{eq:local-scaled-cumulants}
+\end{equation}
+The prime ideal theorem and partial summation
+\cite[Chap.~VII]{Neukirch} imply, for each fixed \(s>1\),
+\begin{equation}
+ \sum_{q_v>Q}q_v^{-s}
+ \sim\frac{Q^{1-s}}{(s-1)\log Q}.
+\label{eq:prime-ideal-tail}
+\end{equation}
+Indeed, the sum is a Stieltjes integral against the prime-ideal counting
+function \(\pi_K(x)\sim\operatorname{Li}(x)\), and it is asymptotic to
+\(\int_Q^\infty x^{-s}\,dx/\log x\).  Removing the finite complement of
+\(\mathcal P_f\) has no effect.
+
+The variables \(X_v\) are independent and centered.  They satisfy
+\(|X_v|\ll q_v^{-1}\), and
+\eqref{eq:local-scaled-cumulants}--\eqref{eq:prime-ideal-tail} show that
+\[
+                       \sum_v\mathbf E(X_v^2)<\infty.
+\]
+The finite partial sums form an \(L^2\)-bounded martingale, so they converge
+almost surely and in \(L^2\) \cite{Billingsley}.  Moreover, uniformly for
+\(u\) in a fixed
+compact interval,
+\[
+              \mathbf E(e^{iuX_v})=1+O_u(q_v^{-2}).
+\]
+This proves the locally uniform convergence of the characteristic product.
+
+The prime-ideal Mertens theorem and the bound
+\(e_v=O(q_v^{-1/2})\) give
+\[
+\begin{aligned}
+ \frac12\sum_{\substack{v\in\mathcal P_f\\q_v\le R}}
+       \frac{1+e_v}{q_v}
+ &=\frac12\sum_{\substack{v\in\mathcal P_f\\q_v\le R}}\frac1{q_v}
+   +\frac12\sum_{\substack{v\in\mathcal P_f\\q_v\le R}}\frac{e_v}{q_v}\\
+ &=\frac12\log\log R+B_f+o(1).
+\end{aligned}
+\]
+The second series is absolutely convergent.  Adding the centered partial
+sum proves (ii).
+
+Taking \(s=2\) in
+\eqref{eq:local-scaled-cumulants}--\eqref{eq:prime-ideal-tail}, with the error
+controlled by the
+\(s=5/2\) sum, gives
+\[
+                         V_Q\sim\frac{3}{4Q\log Q}.
+\]
+Similarly, third cumulants add under independence, and \(s=3\) gives
+\[
+ \kappa_3(D_Q)
+ \sim\frac{48}{8}\frac1{2Q^2\log Q}
+ =\frac3{Q^2\log Q}.
+\]
+
+It remains to prove the Gaussian limit.  Put \(s_Q^2=V_Q\).  Boundedness
+and \eqref{eq:prime-ideal-tail} give the Lyapunov ratio
+\[
+ \frac{\sum_{q_v>Q}\mathbf E|X_v|^3}{s_Q^3}
+ \ll
+ \frac{(Q^2\log Q)^{-1}}{(Q\log Q)^{-3/2}}
+ \ll\sqrt{\frac{\log Q}{Q}}
+ \longrightarrow0.
+\]
+Equivalently, for each fixed \(u\), Taylor expansion of the logarithm of
+the tail characteristic function gives
+\[
+ \log\mathbf E(e^{iuD_Q/s_Q})
+ =-\frac{u^2}{2}+o(1).
+\]
+Finite truncations justify this expansion, while their omitted \(L^2\)
+tails tend to zero.  This proves the central limit theorem.  Finally,
+dividing the third-cumulant asymptotic by
+\[
+ V_Q^{3/2}\sim
+ \frac{3\sqrt3}{8Q^{3/2}(\log Q)^{3/2}}
+\]
+gives the asserted skew coefficient.
+\end{proof}
+
+\begin{remark}[What the limit says]
+The Gaussian statement concerns the normalized tail as its lower norm
+cutoff tends to infinity.  The complete random variable \(D\) need not be
+Gaussian.  Its finitely many low-prime factors, and the summable deviations
+of the good-prime local laws from their group averages, can retain
+cover-dependent arithmetic information.
+\end{remark}
+
+\begin{remark}[Affine progressions]
+For an affine progression \(T=b+Mn\), the map from \(n\bmod v\) to
+\(T\bmod v\) is a bijection whenever \(v\nmid M\).  Such a progression
+therefore changes only finitely many local factors.  It may change \(B_f\)
+and the complete defect law, but not the tail asymptotics in
+\cref{thm:defect}.
+\end{remark}
+
+\subsection{The symmetric comparison}
+
+The coefficient \(48\) is not forced by the degree alone.
+
+\begin{proposition}[\(S_{23}\) comparison]
+\label{prop:s23-comparison}
+Let \(a(\sigma)=\#\operatorname{Fix}(\sigma)-1\) for a uniform permutation
+\(\sigma\in S_{23}\).  Then
+\[
+ \mathbf E(a^2)=1,\qquad
+ \mathbf E(a^4)=4,\qquad
+ \mathbf E(a^6)=41,
+\]
+and hence
+\[
+             \operatorname{Var}(a^2-1)=3,\qquad
+             \kappa_3(a^2-1)=31.
+\]
+The same moments hold on each parity coset of \(A_{23}\) in \(S_{23}\).
+Consequently, any analogous degree-\(23\) family with arithmetic monodromy
+\(S_{23}\) and geometric monodromy \(A_{23}\) or \(S_{23}\) has
+\[
+ \operatorname{skew}(D_Q)
+ \sim\frac{31}{6\sqrt3}\sqrt{\frac{\log Q}{Q}}.
+\]
+\end{proposition}
+
+\begin{proof}
+If \(F\) is the number of fixed points of a uniform element of \(S_{23}\),
+then
+\[
+                         \mathbf E((F)_r)=1
+                         \qquad(0\le r\le6).
+\]
+Converting falling-factorial moments to ordinary moments and substituting
+\(a=F-1\) gives the displayed values.
+
+To compare the two parity cosets, expand
+\((F-1)^j\), for \(j\le6\), in falling factorials.  A term \((F)_r\)
+marks an ordered \(r\)-tuple of fixed letters.  Its signed sum over
+\(S_{23}\) contains the factor
+\[
+                  \sum_{\tau\in S_{23-r}}\operatorname{sgn}(\tau)=0,
+\]
+because \(23-r\ge2\).  Thus the even and odd cosets have identical moments
+through degree six.  The proof of \cref{thm:defect} with \(48\) replaced by
+\(31\) gives the last formula.
+\end{proof}
+
+The leading variance and Gaussian limit therefore agree for \(M_{23}\) and
+the symmetric comparison.  Their first difference in this Euler observable
+is the third cumulant, where the failure of full symmetric transitivity is
+compressed into the one-bit distinction \(48\ne31\).
+
+\subsection{The rare seven-fixed-point channel}
+
+\begin{corollary}[Marked \(2A\) contribution]
+\label{cor:a6}
+In the natural \(M_{23}\) action, the event \(a_v=6\) is the class \(2A\).
+At either explicit cover,
+\[
+                \Pr(a_v=6)=\frac1{2688}+O(q_v^{-1/2}).
+\]
+Its marked contribution to the limiting local third cumulant is
+\[
+                \frac1{2688}(6^2-1)^3
+                =\frac{6125}{384}.
+\]
+Consequently, its marked contribution to \(\kappa_3(D_Q)\) is asymptotic to
+\[
+                         \frac{6125}{6144Q^2\log Q}.
+\]
+\end{corollary}
+
+\begin{proof}
+The class table in the proof of \cref{prop:natural-moments} assigns mass
+\(3795\) to \(a=6\), and
+\[
+                         \frac{3795}{10200960}=\frac1{2688}.
+\]
+Apply \cref{thm:class-set} to this class.  Since \(e_v\to0\), its marked
+contribution to \(\kappa_3(Z_v)\) tends to
+\((1/2688)35^3=6125/384\).  Scaling by \(1/(8q_v^3)\), summing, and using
+\eqref{eq:prime-ideal-tail} with \(s=3\) proves the final formula.
+\end{proof}
+
+\section{Normalization and the finite-field audit}
+
+The theorem is independent of any finite computation once the cover and its
+reduction data are established.  Nevertheless, the explicit equations
+raise a practical issue worth recording.
+
+The discriminant of a plane equation detects singularities of that plane
+model, not only ramification of the normalized cover.  In the HJLPPZ
+degree-$(23,8)$ equation, a degree-$84$ square factor comes from ordinary
+nodes.  A second primitive coordinate for the same function field has a
+different degree-$62$ node factor \cite{LeLayOptimal}.  Deleting every zero of either factor
+would therefore remove unramified points and obscure the sharp
+Chebotarev bound.
+
+At an ordinary node, the quadratic tangent cone determines its two branches.
+Over a finite field, the discriminant of that quadratic form says whether
+the two branches are separately rational or are exchanged by Frobenius.
+The audit uses this elementary normalization datum to recover the Frobenius
+cycle contribution at every node.  A second primitive coordinate, or its
+reciprocal, checks the recovered degrees independently.
+
+\begin{proposition}[Finite normalization audit]
+\label{prop:audit}
+For finite places in the audit having norm at most $500$, the exact audit
+has the following outcome.
+\begin{enumerate}[label=(\roman*)]
+  \item For HJLPPZ, $160$ node fibers are recovered and independently
+        checked.  Only the genuine finite branch fibers
+        $T=0$ and $T^2+23=0$ remain deleted.
+  \item No recovered unramified fiber in either cover has a factorization
+        pattern incompatible with the natural degree-$23$ action of
+        $M_{23}$.
+  \item Every local trace sum for $\chi_{253}$ and
+        $\chi_{253}^2-1$ satisfies the appropriate bound proved above.
+\end{enumerate}
+\end{proposition}
+
+The aggregate data are shown in \cref{tab:audit}.  The column named
+\emph{largest bound ratio} is the maximum, over the tested finite places,
+of the absolute trace sum divided by its proved upper bound.  It is a
+consistency diagnostic, not a statistical confidence level.
+
+\begin{table}[t]
+\centering
+\caption{Normalization-aware finite-field audit through norm $500$.}
+\label{tab:audit}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+cover & places & good fibers &
+largest first ratio & largest second ratio\\
+\midrule
+HJLPPZ & 89 & 21308 & 0.024350 & 0.000581\\
+Elkies  & 90 & 24466 & 0.050803 & 0.000704\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For orientation only, the residue-weighted empirical means were
+\[
+\begin{array}{c|rr}
+&\text{mean of }\chi_{253}&\text{mean of }\chi_{253}^2\\
+\hline
+\text{HJLPPZ}&-0.012765&1.044678\\
+\text{Elkies}&-0.004782&0.953691.
+\end{array}
+\]
+These numbers are not used in any proof.  In particular, the places and
+fibers in this deterministic scan are not treated as independent samples.
+
+\section{Reproducibility and scope of the claim}
+
+The companion repository for this paper is
+\begin{center}
+\small
+\url{https://github.com/research-reflexivity/frontier-math-m23-chebotarev}.
+\end{center}
+The exact coefficient tables, local reduction certificates, normalized
+fiber data, and constant verifier accompany this draft.  From the
+project directory, the complete proof audit is run by
+\[
+  \texttt{make verify}.
+\]
+The final command
+\[
+             \texttt{python3 scripts/verify\_chebotarev\_constants.py}
+\]
+recomputes the inertia invariants, the four cohomological dimensions, the
+branch-point constants, and the finite-scan inequalities.  It also checks the
+machine-readable conclusions of the reduction certificates at
+$2,3,5,7,11,23$.
+The additional command
+\[
+       \texttt{python3 scripts/verify\_covariance\_defect\_theorem.py}
+\]
+checks the exact \(M_{23}\), \(S_{23}\), and parity-coset moments, the two
+skew coefficients, and the marked \(a=6\) contribution.
+
+The repository also contains six self-contained Magma cross-verifications in
+\path{verification/magma/}.  They recompute the cohomological and group
+constants, the exceptional prime-ideal arithmetic, the good-reduction
+passports at $5,7,11$, and the bad-reduction obstructions at $2,3,23$.
+The finite-audit stream checks the exact placewise trace histograms and both
+Chebotarev inequalities; the original PARI/GP target remains the independent
+raw-fiber rescan.  All six inputs are below the public calculator limits and
+were run successfully with Magma V2.29-9.  Their SHA-256 hashes, seeds,
+timings, memory use, and complete PASS output are recorded in
+\path{verification/chebotarev_magma_verification_summary.json}.  Thus
+\texttt{make verify-magma-record} checks the published record without a
+Magma installation, while \texttt{make verify-magma} reruns all streams when
+a licensed executable is available.
+
+\Cref{tab:certificates} maps the computed assertions to their exact entry
+points.  Each reduction program writes a machine-readable summary, and the
+constant verifier checks the fields of those summaries used in
+\cref{thm:places}.
+
+\begin{table}[t]
+\centering
+\caption{Exact certificate map.}
+\label{tab:certificates}
+\small
+\begin{tabular}{@{}p{0.37\textwidth}p{0.53\textwidth}@{}}
+\toprule
+assertion & entry point\\
+\midrule
+coarse exceptional places &
+\path{scripts/run_exceptional_place_certificate.py}\\
+good reduction at $7,11$ &
+\path{scripts/run_wild_reduction_analysis.py}\\
+classification at $5$ &
+\path{scripts/run_p5_reduction_analysis.py}\\
+bad reduction at $3$ &
+\path{scripts/run_p3_reduction_analysis.py}\\
+bad reduction at $2$ &
+\path{scripts/run_p2_reduction_analysis.py}\\
+bad reduction at $23$ &
+\path{scripts/run_p23_reduction_analysis.py}\\
+normalization-aware finite scan &
+\path{scripts/run_hjlppz_normalized_recovery.py}\\
+all constants and bound checks &
+\path{scripts/verify_chebotarev_constants.py}\\
+covariance-defect group constants &
+\path{scripts/verify_covariance_defect_theorem.py}\\
+Magma cross-verification of all computational layers &
+\path{verification/magma/}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The calculation uses no floating-point arithmetic for the theorem or the
+finite-place classification.  Floating-point numbers occur only when the
+report displays empirical means or ratios.  The source equations are
+attributed to \cite{HuangEtAl,Elkies}; the accompanying licenses do not
+relicense third-party material.
+
+The first part of the paper is geometric and finite-field in nature.  It
+proves a square-root error for the variation of Frobenius with the parameter
+\(t\) at each good finite place.  The covariance-defect theorem then places
+the independent local parameter spaces in a product probability space.
+The latter independence is exactly the finite-level Chinese remainder
+theorem; it is not an assertion about one fixed specialization.  In
+particular, the combined results do not imply:
+\begin{itemize}
+  \item Chebotarev equidistribution among number fields obtained from
+        rational specializations;
+  \item pairwise linear disjointness of such specialization fields;
+  \item independence of Frobenius values at different primes for one fixed
+        rational or algebraic specialization;
+  \item that the characteristic-function prime product in
+        \cref{thm:defect} is an Artin or Hasse--Weil \(L\)-function; or
+  \item a relation with the Riemann zeta function or Gaussian
+        multiplicative chaos.
+\end{itemize}
+
+The discovery, computation, and drafting process used substantial AI
+assistance.  All mathematical claims presented as theorems are supported by
+the displayed arguments and the exact reproducible certificates.
+
+\begin{thebibliography}{99}
+
+\bibitem{Billingsley}
+P.~Billingsley,
+\emph{Probability and Measure}, third ed.,
+Wiley Series in Probability and Mathematical Statistics,
+John Wiley \& Sons, 1995.
+
+\bibitem{Atlas}
+J.~H.~Conway, R.~T.~Curtis, S.~P.~Norton, R.~A.~Parker, and R.~A.~Wilson,
+\emph{Atlas of Finite Groups},
+Oxford University Press, 1985;
+see also the \emph{ATLAS of Finite Group Representations},
+\url{https://brauer.maths.qmul.ac.uk/Atlas/v3/spor/M23/}.
+
+\bibitem{Deligne}
+P.~Deligne,
+\emph{La conjecture de Weil. II},
+Publ. Math. Inst. Hautes \'{E}tudes Sci. \textbf{52} (1980), 137--252.
+
+\bibitem{Elkies}
+N.~D.~Elkies,
+\emph{The complex polynomials $P(x)$ with
+$\operatorname{Gal}(P(x)-t)\cong M_{23}$},
+Open Book Series \textbf{1} (2013), 359--368,
+\url{https://doi.org/10.2140/obs.2013.1.359}.
+
+\bibitem{GOS}
+A.~Grothendieck,
+\emph{Formule d'Euler--Poincar\'e en cohomologie \'{e}tale},
+in \emph{Cohomologie $\ell$-adique et fonctions $L$},
+Lecture Notes in Math. \textbf{589}, Springer, 1977, 372--406.
+
+\bibitem{HuangEtAl}
+X.~Huang, B.~Jackson, K.-H.~Lee, B.~Poonen, R.~Pries, and S.~Zhang,
+\emph{The Mathieu group $M_{23}$ is a Galois group over $\Q$},
+arXiv:2608.08538v1 (2026),
+\url{https://arxiv.org/abs/2608.08538}.
+
+\bibitem{LeLayOptimal}
+F.~Le Lay,
+\emph{A minimal-degree $(23,4)$-model and an arithmetic progression of
+Mathieu $M_{23}$-polynomials}, draft (2026),
+\url{https://github.com/research-reflexivity/frontier-math-m23-optimal-model}.
+
+\bibitem{LeLayRamification}
+F.~Le Lay,
+\emph{Wild ramification and refined Swan conductors at $23$ in two explicit
+degree-$23$ $M_{23}$-covers}, draft (2026),
+\url{https://github.com/research-reflexivity/frontier-math-m23-ramified-extension}.
+
+\bibitem{Neukirch}
+J.~Neukirch,
+\emph{Algebraic Number Theory},
+Grundlehren der mathematischen Wissenschaften \textbf{322},
+Springer, 1999.
+
+\bibitem{WewersGoodReduction}
+S.~Wewers,
+\emph{Stable reduction of three point covers},
+J. Th\'eor. Nombres Bordeaux \textbf{17} (2005), 405--421,
+\url{https://doi.org/10.5802/jtnb.498}.
+
+\end{thebibliography}
+
+\end{document}

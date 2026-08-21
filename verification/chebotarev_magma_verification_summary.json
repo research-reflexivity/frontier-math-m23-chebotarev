@@ -1,0 +1,105 @@
+{
+  "schema": "m23-chebotarev.magma-public-calculator.v1",
+  "calculator_url": "https://magma.maths.usyd.edu.au/calc/",
+  "magma_version": "V2.29-9",
+  "calculator_limits": {
+    "input_bytes": 50000,
+    "runtime_seconds": 60
+  },
+  "verified_at_utc": "2026-08-21T22:24:32Z",
+  "certificates": [
+    {
+      "path": "verification/magma/certify_chebotarev_constants.m",
+      "bytes": 4420,
+      "sha256": "f33f1624d274b01a5b902645b8e5cd2caa2e369430f828e23ef5f0a667837ea6",
+      "seed": 4044576805,
+      "total_time_seconds": 0.020,
+      "total_memory_mb": 32.09,
+      "pass_marker": "# PASS_CHEBOTAREV_CONSTANTS_MAGMA_CERTIFICATE",
+      "output": [
+        "HJLPPZ first bound: 98*sqrt(q)+155 (projective)",
+        "Elkies first bound: 42*sqrt(q)+211",
+        "M23 moments: 1,4,58; variance 3; third cumulant 48",
+        "S23/parity moments: 1,4,41; variance 3; third cumulant 31",
+        "# PASS_CHEBOTAREV_CONSTANTS_MAGMA_CERTIFICATE"
+      ]
+    },
+    {
+      "path": "verification/magma/certify_exceptional_places.m",
+      "bytes": 5045,
+      "sha256": "67aa756dfa0cf0a5215ac39ee5a309d2ecfa52e0003a2d80cab073957eea7dde",
+      "seed": 3661131446,
+      "total_time_seconds": 0.050,
+      "total_memory_mb": 32.09,
+      "pass_marker": "# PASS_EXCEPTIONAL_PLACES_MAGMA_CERTIFICATE",
+      "output": [
+        "coarse rational support: 2,3,5,7,11,23",
+        "Elkies prime-ideal profile count: 12",
+        "refined Elkies bad-place count: 8; passport-good count: 4",
+        "Elkies characteristic 23 residual equation: 18*y^23-t",
+        "# PASS_EXCEPTIONAL_PLACES_MAGMA_CERTIFICATE"
+      ]
+    },
+    {
+      "path": "verification/magma/certify_hjlppz_good_reduction.m",
+      "bytes": 14955,
+      "sha256": "de88b200666ec9c3cbf5b2ec5d4fd89ba122be56acdd0c854d337d6b5d53e58a",
+      "seed": 3825618695,
+      "total_time_seconds": 0.280,
+      "total_memory_mb": 32.09,
+      "pass_marker": "# PASS_HJLPPZ_GOOD_REDUCTION_MAGMA_CERTIFICATE",
+      "output": [
+        "HJLPPZ passport-good characteristic 5 nodes 78",
+        "HJLPPZ passport-good characteristic 7 nodes 84",
+        "HJLPPZ passport-good characteristic 11 nodes 84",
+        "# PASS_HJLPPZ_GOOD_REDUCTION_MAGMA_CERTIFICATE"
+      ]
+    },
+    {
+      "path": "verification/magma/certify_elkies_good_reduction.m",
+      "bytes": 3570,
+      "sha256": "a5260d635c6fd1831bfa3926239cf79e8269899d84aa53c704844310f4175ace",
+      "seed": 2688682538,
+      "total_time_seconds": 0.020,
+      "total_memory_mb": 32.09,
+      "pass_marker": "# PASS_ELKIES_GOOD_REDUCTION_MAGMA_CERTIFICATE",
+      "output": [
+        "Elkies passport-good place 5 2 2",
+        "Elkies passport-good place 7 1 4",
+        "Elkies passport-good place 11 1 2",
+        "Elkies passport-good place 11 2 2",
+        "# PASS_ELKIES_GOOD_REDUCTION_MAGMA_CERTIFICATE"
+      ]
+    },
+    {
+      "path": "verification/magma/certify_hjlppz_bad_reduction.m",
+      "bytes": 27184,
+      "sha256": "c14d1d1329b9c5ab17859cfd3c525f872891c7a615d9cba6b8849d578ac58c9f",
+      "seed": 14858196,
+      "total_time_seconds": 0.100,
+      "total_memory_mb": 32.09,
+      "pass_marker": "# PASS_HJLPPZ_BAD_REDUCTION_MAGMA_CERTIFICATE",
+      "output": [
+        "HJLPPZ characteristic 3: Gauss blocks 11+12 and 9+2+12",
+        "HJLPPZ characteristic 2: Newton blocks 3+4+16 and 3+16+4",
+        "HJLPPZ characteristic 23: purely inseparable residue degree 23",
+        "# PASS_HJLPPZ_BAD_REDUCTION_MAGMA_CERTIFICATE"
+      ]
+    },
+    {
+      "path": "verification/magma/certify_finite_audit.m",
+      "bytes": 9818,
+      "sha256": "3378b0d1e41b6d0b60a5f3a34b16e1811f33905b0c8ce3fbd8552eb24c7b3355",
+      "seed": 2823422490,
+      "total_time_seconds": 0.040,
+      "total_memory_mb": 32.09,
+      "pass_marker": "# PASS_FINITE_CHEBOTAREV_AUDIT_MAGMA_CERTIFICATE",
+      "output": [
+        "HJLPPZ: 89 places, 21308 good fibers, 160 nodes recovered/crosschecked",
+        "Elkies: 90 places, 24466 good fibers",
+        "Every trace histogram is M23-compatible and satisfies both exact bounds",
+        "# PASS_FINITE_CHEBOTAREV_AUDIT_MAGMA_CERTIFICATE"
+      ]
+    }
+  ]
+}
